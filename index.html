@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Entraînement examen civique et entretien</title>
+<meta name="description" content="Entraînement gratuit à l'examen civique 2026 (carte de séjour pluriannuelle, carte de résident) : questions officielles, examens blancs de 40 questions en 45 minutes, explication de chaque réponse.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#accueil"><span class="tick" aria-hidden="true">✓</span> Entraînement examen civique &amp; entretien</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#accueil" data-v="accueil">S'entraîner</a>
+      <a href="#revision" data-v="revision">Réviser</a>
+      <a href="#erreurs" data-v="erreurs">Mes erreurs</a>
+      <a href="#infos" data-v="infos">À propos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="v-accueil" class="view">
+  <div class="band hero"><div class="wrap">
+    <h1>Préparez l'examen civique, question par question</h1>
+    <p class="lead">Les questions de connaissance viennent des listes officielles publiées par le ministère de l'Intérieur. Chaque réponse est expliquée, et chaque mauvaise réponse aussi.</p>
+    <p class="small muted">Bientôt : préparation à l'entretien de naturalisation.</p>
+    <div class="track" role="radiogroup" aria-label="Votre démarche">
+      <button class="pill" data-lv="csp" role="radio">Carte de séjour pluriannuelle</button>
+      <button class="pill" data-lv="cr" role="radio">Carte de résident / naturalisation</button>
+    </div>
+    <p class="small muted" id="lvnote"></p>
+  </div></div>
+  <div class="band"><div class="wrap grid">
+    <article class="card big">
+      <h2>Examen blanc</h2>
+      <p>40 questions en 45 minutes, comme le jour J : 28 questions de connaissance et 12 mises en situation. Il faut 32 bonnes réponses pour réussir.</p>
+      <button class="btn" id="go-exam">Commencer l'examen blanc</button>
+      <div id="stats" class="stats"></div>
+    </article>
+    <article class="card">
+      <h2>Entraînement par thème</h2>
+      <p>15 questions, avec la correction expliquée après chaque réponse.</p>
+      <div id="themes" class="themes"></div>
+    </article>
+  </div></div>
+</section>
+
+<section id="v-quiz" class="view" hidden>
+  <div class="band"><div class="wrap narrow">
+    <div class="qhead"><span id="qcount"></span><span id="qtimer" class="timer"></span><button class="link" id="quit">Quitter</button></div>
+    <div class="progress"><i id="qbar"></i></div>
+    <p class="theme-tag" id="qtheme"></p>
+    <h2 id="qtext" class="qtext"></h2>
+    <div id="opts" class="opts"></div>
+    <div id="fb" class="fb" hidden></div>
+    <button class="btn" id="next" hidden>Question suivante</button>
+  </div></div>
+</section>
+
+<section id="v-result" class="view" hidden>
+  <div class="band"><div class="wrap narrow">
+    <div id="score" class="score"></div>
+    <div id="bytheme" class="bytheme"></div>
+    <h2>Correction</h2>
+    <div id="review"></div>
+    <button class="btn" id="again">Recommencer</button>
+  </div></div>
+</section>
+
+<section id="v-revision" class="view" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Réviser toutes les questions</h1>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Rechercher un mot (laïcité, préfet, 1958…)" aria-label="Rechercher">
+      <select id="ftheme" aria-label="Thème"></select>
+    </div>
+    <p class="small muted" id="rcount"></p>
+    <div id="rlist" class="rlist"></div>
+  </div></div>
+</section>
+
+<section id="v-erreurs" class="view" hidden>
+  <div class="band"><div class="wrap narrow">
+    <h1>Mes erreurs</h1>
+    <p class="muted">Les questions ratées sont gardées sur cet appareil. Elles disparaissent de la liste quand vous y répondez juste.</p>
+    <button class="btn" id="go-err">Refaire mes erreurs</button>
+    <div id="elist" class="rlist"></div>
+  </div></div>
+</section>
+
+<section id="v-infos" class="view" hidden>
+  <div class="band"><div class="wrap narrow prose">
+    <h1>À propos</h1>
+    <p><strong>Site indépendant.</strong> Ce site n'est pas un site officiel et n'est pas lié au ministère de l'Intérieur ni à aucune administration. Il est gratuit et ne demande aucune inscription.</p>
+    <h2>Sources</h2>
+    <ul>
+      <li>Questions de connaissance : listes officielles publiées par le ministère de l'Intérieur sur <a href="https://formation-civique.interieur.gouv.fr/examen-civique/liste-officielle-des-questions-de-connaissance-csp/">formation-civique.interieur.gouv.fr (CSP)</a> et <a href="https://formation-civique.interieur.gouv.fr/examen-civique/liste-officielle-des-questions-de-connaissance-cr/">formation-civique.interieur.gouv.fr (CR)</a>, réutilisées sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte Etalab 2.0</a>. Consultées en décembre 2026 ; certaines questions ont été légèrement reformulées.</li>
+      <li>Réponses, propositions, explications et mises en situation : rédigées pour ce site. Elles peuvent différer des réponses attendues le jour de l'examen.</li>
+      <li>Format de l'examen : <a href="https://formation-civique.interieur.gouv.fr/examen-civique/informations-g%C3%A9n%C3%A9rales-sur-lexamen-civique/">informations générales sur l'examen civique</a>.</li>
+    </ul>
+    <h2>Vos données</h2>
+    <p>Aucun compte, aucun cookie publicitaire. Vos résultats et vos erreurs restent dans votre navigateur (stockage local). Vous pouvez les effacer à tout moment.</p>
+    <button class="btn ghost" id="wipe">Effacer mes résultats</button>
+    <h2>Une erreur dans une question ?</h2>
+    <p>Les lois et les chiffres changent. Vérifiez toujours sur <a href="https://www.service-public.fr/">service-public.fr</a> et sur le site officiel de la formation civique.</p>
+    <h2>Mentions légales</h2>
+    <p>Site : <span class="sitename">Entraînement examen civique &amp; entretien</span>. Contact : examencivique.entretien@gmail.com.<br>Hébergement : GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>Site édité à titre non professionnel ; l'identité de l'éditeur a été communiquée à l'hébergeur (article 6-III-2 de la loi pour la confiance dans l'économie numérique).</p>
+    <p>© <span id="yr"></span> <span class="sitename">Entraînement examen civique &amp; entretien</span> pour les réponses, propositions et explications : reproduction interdite sans autorisation. Les questions officielles restent sous Licence Ouverte Etalab 2.0.</p>
+  </div></div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap small">
+  Site indépendant, non officiel. Questions officielles : ministère de l'Intérieur, Licence Ouverte Etalab 2.0. <a href="#infos">Sources et mentions</a>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
